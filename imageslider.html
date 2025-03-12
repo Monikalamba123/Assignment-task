@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Slider</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #c0a6a6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .slider-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            width: 400px;
+            text-align: center;
+            position: relative;
+        }
+        .slider-text {
+            font-size: 18px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        img {
+            width: 100%;
+            border-radius: 5px;
+        }
+        .btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px;
+        }
+        .btn:hover {
+            background: #218838;
+        }
+    </style>
+</head>
+<body>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            let container = document.createElement("div");
+            container.className = "slider-container";
+            document.body.appendChild(container);
+
+            let text = document.createElement("div");
+            text.className = "slider-text";
+            text.innerText = "Please slide the image";
+            container.appendChild(text);
+
+            let image = document.createElement("img");
+            container.appendChild(image);
+
+            let prevButton = document.createElement("button");
+            prevButton.innerText = "Previous";
+            prevButton.className = "btn";
+            prevButton.onclick = prevImage;
+            container.appendChild(prevButton);
+
+            let nextButton = document.createElement("button");
+            nextButton.innerText = "Next";
+            nextButton.className = "btn";
+            nextButton.onclick = nextImage;
+            container.appendChild(nextButton);
+
+            let images = [
+                "https://www.hdwallpapers.in/download/2024_lamborghini_revuelto_car_4k_5k_hd_cars-5120x2880.jpg",
+                "https://www.kbb.com/wp-content/uploads/2019/12/30-2020-chevrolet-corvette-stingray-oem.jpg",
+                "https://cdn.zmescience.com/wp-content/uploads/2017/06/BUGATTI_VEYRON_SUPERSPORT_16.4_AT_THE_BUGATTI_DEALERSHIP_IN_BERLIN_GERMANY_JUNE_2013_28905799240029-1.jpg"
+            ];
+            let currentIndex = 0;
+            image.src = images[currentIndex];
+
+            function prevImage() {
+                currentIndex = (currentIndex - 1 + images.length) % images.length;
+                image.src = images[currentIndex];
+            }
+
+            function nextImage() {
+                currentIndex = (currentIndex + 1) % images.length;
+                image.src = images[currentIndex];
+            }
+        });
+    </script>
+</body>
+</html>
