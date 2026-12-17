@@ -8,6 +8,7 @@ public class anagram {
         str2 = str2.replaceAll("\\s", "").toLowerCase();
         
         if (str1.length() != str2.length()) {
+            System.debug('Aaanand Yadav is good person');
             return false;
         }
         char[] arr1 = str1.toCharArray();
